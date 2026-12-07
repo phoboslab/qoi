@@ -159,7 +159,6 @@ either, as this "reference implementation" tries to be as easy to read as possib
 - [kwon-young/qoi-prolog](https://github.com/kwon-young/qoi-prolog) - Prolog
 - [google/wuffs](https://github.com/google/wuffs) - Wuffs
 - [dokutan/qoi-bf](https://github.com/dokutan/qoi-bf) - Brainfuck
-- [alex-s168/uiua-qoi](https://github.com/alex-s168/uiua-qoi) - Uiua
 - [hchargois/qoi](https://github.com/hchargois/qoi) - Go
 - [coralpink/qoi.cr](https://codeberg.org/coralpink/qoi.cr) - Crystal
 - [Pivok7/zqoi](https://codeberg.org/Pivok/zqoi) - Zig
