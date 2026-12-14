@@ -256,9 +256,13 @@ int qoi_write(const char *filename, const void *data, const qoi_desc *desc);
 number of channels from the file header is used. If channels is 3 or 4 the
 output format will be forced into this number of channels.
 
-The function either returns NULL on failure (invalid data, or malloc or fopen
-failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
-will be filled with the description from the file header.
+The function either returns NULL on failure (invalid parameters or header,
+malloc failed, or the file could not be opened or read) or a pointer to the
+decoded pixels. On success, the qoi_desc struct will be filled with the
+description from the file header.
+
+Like qoi_decode, this decodes on a best-effort basis: a file that ends before
+all pixels are covered is not treated as a failure.
 
 The returned pixel data should be free()d after use. */
 
@@ -280,9 +284,15 @@ void *qoi_encode(const void *data, const qoi_desc *desc, int *out_len);
 
 /* Decode a QOI image from memory.
 
-The function either returns NULL on failure (invalid parameters or malloc
-failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
-is filled with the description from the file header.
+The function either returns NULL on failure (invalid parameters or header, or
+malloc failed) or a pointer to the decoded pixels. On success, the qoi_desc
+struct is filled with the description from the file header.
+
+Decoding is best-effort: the data is not checked for completeness. If the
+chunks end before all width * height pixels are covered, the remaining pixels
+repeat the last decoded pixel (opaque black if there is none). The output
+buffer is always allocated for the full size given in the header, however
+short the input is.
 
 The returned pixel data should be free()d after use. */
 
